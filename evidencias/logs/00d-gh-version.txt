@@ -1,7 +1,0 @@
-Comando: gh --version
-Fecha: 2026-11-14T13:25:47.359149-05:00
-
-gh version 2.104.0 (2026-11-12)
-https://github.com/cli/cli/releases/tag/v2.104.0
-
-Código de salida: 0

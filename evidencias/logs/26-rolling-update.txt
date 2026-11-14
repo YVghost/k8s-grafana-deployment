@@ -1,6 +1,0 @@
-Comando: kubectl --context=minikube set image deployment/grafana grafana=grafana/grafana:11.1.0 -n grafana-lab
-Fecha: 2026-11-14T13:19:56.824990-05:00
-
-deployment.apps/grafana image updated
-
-Código de salida: 0

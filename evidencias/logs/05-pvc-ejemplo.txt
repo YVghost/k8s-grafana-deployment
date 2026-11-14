@@ -1,7 +1,0 @@
-Comando: kubectl --context=minikube get pvc -n grafana-lab -o wide
-Fecha: 2026-11-14T13:25:20.892480-05:00
-
-NAME                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
-grafana-storage-example   Bound    pvc-c7598ca2-7e92-4c79-bda4-5efde458faff   1Gi        RWO            standard       <unset>                 8m3s   Filesystem
-
-Código de salida: 0

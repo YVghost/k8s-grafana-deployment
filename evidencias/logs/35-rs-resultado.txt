@@ -1,8 +1,0 @@
-Comando: kubectl --context=minikube get rs,pods -l app=grafana-rs-demo -n grafana-lab -o wide
-Fecha: 2026-11-14T13:21:06.901012-05:00
-
-NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
-pod/grafana-rs-demo-rbppz   1/1     Running   0          21s   10.244.0.22   minikube   <none>           <none>
-pod/grafana-rs-demo-vq9vv   1/1     Running   0          32s   10.244.0.20   minikube   <none>           <none>
-
-Código de salida: 0

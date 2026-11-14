@@ -6,6 +6,8 @@ Laboratorio de Mateo Nicolás Herrera Morales — Universidad de las Américas (
 Se despliega Grafana, se comprueban autorreparación, escalado, actualización progresiva,
 rollback y reconciliación GitOps. Las evidencias corresponden a ejecuciones reales;
 los PNG con prefijo `terminal-` son renderizados de los logs, identificados como tales.
+El informe y las evidencias se conservan únicamente en el equipo local: `informe/` y
+`evidencias/` están excluidos de Git y no se publican en este repositorio.
 
 ## Arquitectura
 
@@ -148,7 +150,8 @@ El navegador captura login, Home, datasource y dashboard de Grafana; login y App
 de Argo CD. Los logs se renderizan con Pillow sin pretender que sean pantallazos de terminal.
 Conviene añadir manualmente una captura de VS Code con el usuario visible y otra del
 comando `kubectl get deploy,rs,pods -n grafana-lab` para los criterios del profesor.
-El informe está en `informe/Informe_Deployment_ReplicaSet.docx`; PDF solamente si hay LibreOffice.
+El informe se genera localmente en `informe/Informe_Deployment_ReplicaSet.docx`;
+PDF solamente si hay LibreOffice. El informe, los logs y las capturas no se suben a GitHub.
 
 ## Limpieza
 

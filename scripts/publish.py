@@ -21,7 +21,7 @@ run(['git', 'add', '.'])
 run([str(ROOT / '.venv/Scripts/python.exe'), 'scripts/audit.py'])
 run(['git', 'status', '--short'])
 run(['git', 'ls-files', '.env'])
-run(['git', 'commit', '-m', 'Agregar informe, capturas y Application con repositorio publico'])
+run(['git', 'commit', '-m', 'Publicar manifiestos, scripts y Application; entregables solo locales'])
 # No se toma control de un repositorio preexistente del mismo nombre.
 check = subprocess.run([gh, 'repo', 'view', f'{login}/k8s-grafana-deployment', '--json', 'name'], capture_output=True)
 if check.returncode == 0:

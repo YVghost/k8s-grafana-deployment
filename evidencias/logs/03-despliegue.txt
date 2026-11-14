@@ -1,9 +1,0 @@
-Comando: kubectl --context=minikube rollout status deployment/grafana -n grafana-lab --timeout=300s
-Fecha: 2026-11-14T13:17:17.884195-05:00
-
-Waiting for deployment "grafana" rollout to finish: 0 of 3 updated replicas are available...
-Waiting for deployment "grafana" rollout to finish: 1 of 3 updated replicas are available...
-Waiting for deployment "grafana" rollout to finish: 2 of 3 updated replicas are available...
-deployment "grafana" successfully rolled out
-
-Código de salida: 0

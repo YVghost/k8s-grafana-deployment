@@ -1,6 +1,0 @@
-Comando: kubectl --context=minikube apply -f argocd/application.yaml
-Fecha: 2026-11-14T13:33:18.794551-05:00
-
-application.argoproj.io/grafana-lab created
-
-Código de salida: 0

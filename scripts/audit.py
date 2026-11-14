@@ -11,6 +11,7 @@ for k in ('GRAFANA_ADMIN_PASSWORD', 'ARGOCD_ADMIN_PASSWORD'):
     if v:
         values.extend([v.encode(), base64.b64encode(v.encode())])
 assert '.env' not in files, '.env está rastreado'
+assert not any(name.startswith(('informe/', 'evidencias/')) for name in files), 'Informe o evidencias están rastreados'
 history = subprocess.run(['git', 'log', '-p', '--all'], cwd=ROOT, capture_output=True).stdout
 assert not any(v in history for v in values), 'Credencial real en historial'
 for name in filter(None, files):

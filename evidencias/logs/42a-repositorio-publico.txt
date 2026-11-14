@@ -1,9 +1,0 @@
-Comando: "C:/Program Files/GitHub CLI/gh.exe" repo create k8s-grafana-deployment --public --source=. --push
-Fecha: 2026-11-14T13:33:09.447248-05:00
-
-https://github.com/YVghost/k8s-grafana-deployment
-branch 'main' set up to track 'origin/main'.
-To https://github.com/YVghost/k8s-grafana-deployment.git
- * [new branch]      HEAD -> main
-
-Código de salida: 0

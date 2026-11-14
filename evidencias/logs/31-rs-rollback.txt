@@ -1,8 +1,0 @@
-Comando: kubectl --context=minikube get rs -n grafana-lab -o wide
-Fecha: 2026-11-14T13:20:34.512769-05:00
-
-NAME                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                   SELECTOR
-grafana-576d689c7    2         2         2       3m17s   grafana      grafana/grafana:10.4.2   app=grafana,pod-template-hash=576d689c7
-grafana-68dcd76d4c   0         0         0       38s     grafana      grafana/grafana:11.1.0   app=grafana,pod-template-hash=68dcd76d4c
-
-Código de salida: 0

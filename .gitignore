@@ -1,4 +1,6 @@
 .env
+/informe/
+/evidencias/
 .venv/
 .browsers/
 .tools/

@@ -1,7 +1,0 @@
-Comando: kubectl --context=minikube rollout undo deployment/grafana -n grafana-lab
-Fecha: 2026-11-14T13:20:22.643848-05:00
-
-deployment.apps/grafana rolled back
-Warning: resource deployments/grafana was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
-
-Código de salida: 0

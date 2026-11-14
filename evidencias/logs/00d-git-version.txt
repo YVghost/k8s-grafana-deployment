@@ -1,6 +1,0 @@
-Comando: git --version
-Fecha: 2026-11-14T13:25:47.330177-05:00
-
-git version 2.53.0.windows.1
-
-Código de salida: 0

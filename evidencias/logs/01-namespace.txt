@@ -1,6 +1,0 @@
-Comando: kubectl --context=minikube apply -f manifests/00-namespace.yaml
-Fecha: 2026-11-14T13:17:17.203967-05:00
-
-namespace/grafana-lab created
-
-Código de salida: 0
