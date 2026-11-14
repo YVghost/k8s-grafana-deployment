@@ -1,0 +1,11 @@
+Comando: kubectl --context=minikube apply --dry-run=server -f manifests
+Fecha: 2026-11-14T13:24:20.352794-05:00
+
+namespace/grafana-lab unchanged (server dry run)
+configmap/grafana-config unchanged (server dry run)
+persistentvolumeclaim/grafana-storage-example unchanged (server dry run)
+deployment.apps/grafana configured (server dry run)
+service/grafana unchanged (server dry run)
+replicaset.apps/grafana-rs-demo configured (server dry run)
+
+Código de salida: 0

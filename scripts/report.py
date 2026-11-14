@@ -1,7 +1,5 @@
 """Genera informe formal con evidencias existentes, sin inventar resultados."""
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
 import subprocess
 import shutil
 from docx import Document
@@ -55,7 +53,7 @@ def evidence(stem, explanation):
     image('terminal-' + f.stem + '-01.png', explanation + '. Renderizado del log real; salida íntegra en ' + f.name + '.')
 
 D.add_heading('Deployment y ReplicaSet en Kubernetes con Grafana', 0)
-para('Materia: DevOps / Kubernetes (completar denominación oficial de la asignatura)')
+para('Materia: DevOps / Kubernetes')
 para('Estudiante: Mateo Nicolás Herrera Morales')
 para('Universidad de las Américas (UDLA)')
 para('Fecha: 14 de noviembre de 2026 — Quito, Ecuador')

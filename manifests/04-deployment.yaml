@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: grafana
   namespace: grafana-lab
+  labels:
+    app: grafana
   annotations:
     kubernetes.io/change-cause: "Version inicial Grafana 10.4.2 - tres replicas"
 spec:

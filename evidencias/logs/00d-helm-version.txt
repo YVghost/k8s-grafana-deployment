@@ -1,0 +1,6 @@
+Comando: helm version --short
+Fecha: 2026-11-14T13:25:46.935916-05:00
+
+v4.3.2+g8346aaa
+
+Código de salida: 0

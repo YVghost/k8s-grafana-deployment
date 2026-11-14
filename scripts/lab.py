@@ -46,6 +46,9 @@ def run(args, label=None, timeout=300, input=None, check=True, display=None, qui
     content = f'Comando: {command}\nFecha: {stamp}\n\n{output}\nCódigo de salida: {code}\n'
     if label:
         (LOGS / f'{label}.txt').write_text(content, encoding='utf-8')
+    elif not quiet:
+        with (LOGS / '99-comandos-adicionales.txt').open('a', encoding='utf-8') as transcript:
+            transcript.write(content + '\n')
     if not quiet:
         print(content, flush=True)
     if check and code:
@@ -64,8 +67,8 @@ def deploy():
     secret = {'apiVersion': 'v1', 'kind': 'Secret', 'metadata': {'name': 'grafana-credentials', 'namespace': NS},
               'type': 'Opaque', 'stringData': {'admin-user': E['GRAFANA_ADMIN_USER'], 'admin-password': E['GRAFANA_ADMIN_PASSWORD']}}
     kub('apply', '-f', '-', input=json.dumps(secret), label='02-secret-desde-env', display='kubectl --context=minikube apply -f - < Secret generado en memoria desde .env')
-    for f in sorted((ROOT / 'manifests').glob('0[2-5]-*.yaml')):
-        kub('apply', '-f', f)
+    for n, f in enumerate(sorted((ROOT / 'manifests').glob('0[2-5]-*.yaml')), 4):
+        kub('apply', '-f', f, label=f'{n:02d}-{f.stem}')
     kub('rollout', 'status', 'deployment/grafana', '-n', NS, '--timeout=300s', label='03-despliegue')
 
 def demo():
