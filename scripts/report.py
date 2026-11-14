@@ -98,7 +98,7 @@ steps = [
  ('20-', 'Escalado a cinco réplicas'), ('21-', 'Resultado del escalado a cinco'),
  ('23-', 'Reducción a dos réplicas'), ('24-', 'Resultado de la reducción'),
  ('26-', 'Actualización de imagen a Grafana 11.1.0'), ('27-', 'Finalización de la actualización progresiva'),
- ('28-', 'ReplicaSets antiguo y nuevo'), ('29-', 'Historial de revisiones'),
+ ('28-', 'ReplicaSets antiguo y nuevo'), ('29-', 'Historial de revisiones'), ('29b-', 'Historial con anotaciones corregidas'),
  ('30-', 'Rollback de la revisión'), ('31-', 'ReplicaSets después de rollback'),
  ('32-', 'ReplicaSet independiente'), ('33-', 'Borrado de un Pod del ReplicaSet independiente'),
  ('34-', 'Recreación del Pod independiente'), ('35-', 'Estado final de la demo independiente'),
@@ -106,6 +106,7 @@ steps = [
  ('38-', 'Endpoint de salud'), ('39-', 'Acceso autenticado a la organización')]
 for stem, explanation in steps: evidence(stem, explanation)
 para('Los watches finalizan intencionalmente por timeout: el código 124 representa el límite de observación, no un fallo de Kubernetes. Después se comprueba readiness y cambio de UID. Los logs completos incluyen las observaciones de creación y terminación, que pueden solaparse temporalmente.')
+para('Diagnóstico del historial: anotar la causa antes de cambiar la imagen puede propagar esa causa al ReplicaSet vigente y repetir la descripción en ambas revisiones. Se corrigieron las anotaciones y el script ahora anota después de completar la actualización. La evidencia 29 conserva la observación original y 29b muestra las causas corregidas; las imágenes y la distribución de réplicas verifican las versiones efectivas.')
 title('6. Evidencia de exposición e interfaz')
 para('Grafana se expone mediante Service NodePort 30300 y túnel local en http://localhost:3000. En Windows con Docker, minikube service --url usa un puerto local dinámico; la IP interna del nodo puede no ser accesible directamente. La prueba autenticada de /api/org confirma credenciales funcionales sin imprimir la contraseña.')
 for name, caption in [('grafana-01-login.png','Pantalla de acceso de Grafana.'), ('grafana-02-home.png','Inicio tras autenticar al administrador.'), ('grafana-03-datasources.png','Datasource TestData aprovisionado.'), ('grafana-04-dashboard.png','Dashboard con series temporales simuladas.')]: image(name, caption)

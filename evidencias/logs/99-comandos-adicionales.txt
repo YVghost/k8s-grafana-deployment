@@ -1,0 +1,14 @@
+Comando: kubectl --context=minikube annotate deployment grafana -n grafana-lab "kubernetes.io/change-cause=Rollback a Grafana 10.4.2" --overwrite
+Fecha: 2026-11-14T13:28:40.250371-05:00
+
+deployment.apps/grafana annotated
+
+Código de salida: 0
+
+Comando: kubectl --context=minikube annotate rs grafana-68dcd76d4c -n grafana-lab "kubernetes.io/change-cause=Actualizacion a Grafana 11.1.0" --overwrite
+Fecha: 2026-11-14T13:28:40.324191-05:00
+
+replicaset.apps/grafana-68dcd76d4c annotated
+
+Código de salida: 0
+
