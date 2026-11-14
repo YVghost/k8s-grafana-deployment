@@ -1,0 +1,10 @@
+Comando: kubectl --context=minikube rollout history deployment/grafana -n grafana-lab
+Fecha: 2026-11-14T13:20:22.566235-05:00
+
+deployment.apps/grafana 
+REVISION  CHANGE-CAUSE
+1         Actualizacion a Grafana 11.1.0
+2         Actualizacion a Grafana 11.1.0
+
+
+Código de salida: 0

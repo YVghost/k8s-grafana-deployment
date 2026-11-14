@@ -1,0 +1,5 @@
+Comando: kubectl --context=minikube get rs grafana-576d689c7 -n grafana-lab -o jsonpath={.metadata.ownerReferences}
+Fecha: 2026-11-14T13:19:24.577320-05:00
+
+[{"apiVersion":"apps/v1","blockOwnerDeletion":true,"controller":true,"kind":"Deployment","name":"grafana","uid":"dc1e4769-3c15-4c33-8c40-8c841dff308a"}]
+Código de salida: 0

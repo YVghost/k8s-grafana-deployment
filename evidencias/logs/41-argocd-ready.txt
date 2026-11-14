@@ -1,0 +1,11 @@
+Comando: kubectl --context=minikube wait --for=condition=Available deployment --all -n argocd --timeout=600s
+Fecha: 2026-11-14T13:17:41.603116-05:00
+
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+
+Código de salida: 0

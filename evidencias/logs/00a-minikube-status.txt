@@ -1,0 +1,12 @@
+Comando: "C:/Program Files/Kubernetes/Minikube/minikube.exe" status
+Fecha: 2026-11-14T13:17:51.409533-05:00
+
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+Código de salida: 0

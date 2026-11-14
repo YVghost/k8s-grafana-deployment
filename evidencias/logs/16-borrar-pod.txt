@@ -1,0 +1,6 @@
+Comando: kubectl --context=minikube delete pod grafana-576d689c7-n4r6h -n grafana-lab
+Fecha: 2026-11-14T13:19:24.817449-05:00
+
+pod "grafana-576d689c7-n4r6h" deleted from grafana-lab namespace
+
+Código de salida: 0

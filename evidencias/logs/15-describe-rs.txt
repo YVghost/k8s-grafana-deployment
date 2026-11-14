@@ -1,0 +1,59 @@
+Comando: kubectl --context=minikube describe rs -n grafana-lab
+Fecha: 2026-11-14T13:19:24.743313-05:00
+
+Name:           grafana-576d689c7
+Namespace:      grafana-lab
+Selector:       app=grafana,pod-template-hash=576d689c7
+Labels:         app=grafana
+                pod-template-hash=576d689c7
+Annotations:    deployment.kubernetes.io/desired-replicas: 3
+                deployment.kubernetes.io/max-replicas: 4
+                deployment.kubernetes.io/revision: 1
+                kubernetes.io/change-cause: Version inicial Grafana 10.4.2 - tres replicas
+Controlled By:  Deployment/grafana
+Replicas:       3 current / 3 desired
+Pods Status:    3 Running / 0 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=grafana
+           pod-template-hash=576d689c7
+  Containers:
+   grafana:
+    Image:      grafana/grafana:10.4.2
+    Port:       3000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:http/api/health delay=30s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:http/api/health delay=5s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      GF_SECURITY_ADMIN_USER:      <set to the key 'admin-user' in secret 'grafana-credentials'>      Optional: false
+      GF_SECURITY_ADMIN_PASSWORD:  <set to the key 'admin-password' in secret 'grafana-credentials'>  Optional: false
+    Mounts:
+      /etc/grafana/grafana.ini from config (rw,path="grafana.ini")
+      /etc/grafana/lab-dashboards/lab.json from config (rw,path="lab.json")
+      /etc/grafana/provisioning/dashboards/dashboards.yaml from config (rw,path="dashboards.yaml")
+      /etc/grafana/provisioning/datasources/datasources.yaml from config (rw,path="datasources.yaml")
+      /var/lib/grafana from data (rw)
+  Volumes:
+   data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+   config:
+    Type:          ConfigMap (a volume populated by a ConfigMap)
+    Name:          grafana-config
+    Optional:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From                   Message
+  ----    ------            ----  ----                   -------
+  Normal  SuccessfulCreate  2m7s  replicaset-controller  Created pod: grafana-576d689c7-wznp4
+  Normal  SuccessfulCreate  2m7s  replicaset-controller  Created pod: grafana-576d689c7-n4r6h
+  Normal  SuccessfulCreate  2m7s  replicaset-controller  Created pod: grafana-576d689c7-q9jt9
+
+Código de salida: 0

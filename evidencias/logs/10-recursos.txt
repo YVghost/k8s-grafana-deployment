@@ -1,0 +1,18 @@
+Comando: kubectl --context=minikube get all -n grafana-lab -o wide
+Fecha: 2026-11-14T13:19:24.241923-05:00
+
+NAME                          READY   STATUS    RESTARTS   AGE    IP           NODE       NOMINATED NODE   READINESS GATES
+pod/grafana-576d689c7-n4r6h   1/1     Running   0          2m7s   10.244.0.3   minikube   <none>           <none>
+pod/grafana-576d689c7-q9jt9   1/1     Running   0          2m7s   10.244.0.5   minikube   <none>           <none>
+pod/grafana-576d689c7-wznp4   1/1     Running   0          2m7s   10.244.0.4   minikube   <none>           <none>
+
+NAME              TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE    SELECTOR
+service/grafana   NodePort   10.101.152.168   <none>        3000:30300/TCP   2m7s   app=grafana
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                   SELECTOR
+deployment.apps/grafana   3/3     3            3           2m7s   grafana      grafana/grafana:10.4.2   app=grafana
+
+NAME                                DESIRED   CURRENT   READY   AGE    CONTAINERS   IMAGES                   SELECTOR
+replicaset.apps/grafana-576d689c7   3         3         3       2m7s   grafana      grafana/grafana:10.4.2   app=grafana,pod-template-hash=576d689c7
+
+Código de salida: 0

@@ -1,0 +1,6 @@
+Comando: kubectl --context=minikube scale deployment grafana -n grafana-lab --replicas=2
+Fecha: 2026-11-14T13:19:56.510525-05:00
+
+deployment.apps/grafana scaled
+
+Código de salida: 0

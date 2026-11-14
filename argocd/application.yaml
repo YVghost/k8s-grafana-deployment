@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana-lab
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/REEMPLAZAR/k8s-grafana-deployment.git
+    targetRevision: main
+    path: manifests
+    directory:
+      exclude: replicaset-demo.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: grafana-lab
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

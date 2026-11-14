@@ -1,0 +1,8 @@
+Comando: kubectl --context=minikube version
+Fecha: 2026-11-14T13:17:51.981849-05:00
+
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+
+Código de salida: 0

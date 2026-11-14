@@ -1,0 +1,15 @@
+Comando: kubectl --context=minikube get deploy,rs,pods -n grafana-lab --show-labels
+Fecha: 2026-11-14T13:19:24.342502-05:00
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE    LABELS
+deployment.apps/grafana   3/3     3            3           2m7s   <none>
+
+NAME                                DESIRED   CURRENT   READY   AGE    LABELS
+replicaset.apps/grafana-576d689c7   3         3         3       2m7s   app=grafana,pod-template-hash=576d689c7
+
+NAME                          READY   STATUS    RESTARTS   AGE    LABELS
+pod/grafana-576d689c7-n4r6h   1/1     Running   0          2m7s   app=grafana,pod-template-hash=576d689c7
+pod/grafana-576d689c7-q9jt9   1/1     Running   0          2m7s   app=grafana,pod-template-hash=576d689c7
+pod/grafana-576d689c7-wznp4   1/1     Running   0          2m7s   app=grafana,pod-template-hash=576d689c7
+
+Código de salida: 0

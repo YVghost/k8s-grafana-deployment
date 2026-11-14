@@ -1,0 +1,11 @@
+# Ejemplo educativo: no se monta en el Deployment de varias replicas.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-storage-example
+  namespace: grafana-lab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi

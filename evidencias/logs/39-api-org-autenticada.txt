@@ -1,0 +1,5 @@
+Comando: curl.exe --fail --config - http://localhost:3000/api/org (credenciales desde .env por stdin)
+Fecha: 2026-11-14T13:22:31.112248-05:00
+
+{"id":1,"name":"Main Org.","address":{"address1":"","address2":"","city":"","zipCode":"","state":"","country":""}}
+Código de salida: 0

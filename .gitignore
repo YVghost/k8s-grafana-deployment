@@ -1,0 +1,8 @@
+.env
+.venv/
+.browsers/
+.tools/
+__pycache__/
+*.pyc
+.runtime/
+*.tmp
