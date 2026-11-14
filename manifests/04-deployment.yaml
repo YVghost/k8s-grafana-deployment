@@ -8,7 +8,7 @@ metadata:
   annotations:
     kubernetes.io/change-cause: "Version inicial Grafana 10.4.2 - tres replicas"
 spec:
-  replicas: 4
+  replicas: 3
   revisionHistoryLimit: 5
   selector:
     matchLabels:
