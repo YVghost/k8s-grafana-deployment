@@ -24,3 +24,67 @@ github.com
 
 Código de salida: 0
 
+Comando: git add .
+Fecha: 2026-11-14T13:33:07.410225-05:00
+
+
+Código de salida: 0
+
+Comando: C:\Users\dddma\OneDrive\Escritorio\Codigos_repors\procesos_deber_kubernetes\k8s-grafana-deployment\.venv\Scripts\python.exe scripts/audit.py
+Fecha: 2026-11-14T13:33:07.443264-05:00
+
+PASS: .env excluido; sin contraseñas reales ni sus base64 en archivos rastreados, DOCX o historial Git.
+
+Código de salida: 0
+
+Comando: git status --short
+Fecha: 2026-11-14T13:33:08.874431-05:00
+
+M  README.md
+M  argocd/application.yaml
+MM evidencias/logs/99-comandos-adicionales.txt
+
+Código de salida: 0
+
+Comando: git ls-files .env
+Fecha: 2026-11-14T13:33:08.901884-05:00
+
+
+Código de salida: 0
+
+Comando: git commit -m "Agregar informe, capturas y Application con repositorio publico"
+Fecha: 2026-11-14T13:33:08.930558-05:00
+
+[main 4d654f0] Agregar informe, capturas y Application con repositorio publico
+ 3 files changed, 15 insertions(+), 1 deletion(-)
+
+Código de salida: 0
+
+Comando: git add manifests/04-deployment.yaml
+Fecha: 2026-11-14T13:33:43.736385-05:00
+
+
+Código de salida: 0
+
+Comando: git commit -m "GitOps: declarar 4 replicas de Grafana"
+Fecha: 2026-11-14T13:33:43.769015-05:00
+
+[main 4080acc] GitOps: declarar 4 replicas de Grafana
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Código de salida: 0
+
+Comando: git add manifests/04-deployment.yaml
+Fecha: 2026-11-14T13:37:13.871150-05:00
+
+
+Código de salida: 0
+
+Comando: git commit -m "GitOps: declarar 3 replicas de Grafana"
+Fecha: 2026-11-14T13:37:13.898854-05:00
+
+[main a4475e9] GitOps: declarar 3 replicas de Grafana
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Código de salida: 0
+

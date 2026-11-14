@@ -132,6 +132,11 @@ Para probar GitOps, cambiar `spec.replicas` en `manifests/04-deployment.yaml`, h
 y push, y observar la sincronización sin aplicar el Deployment manualmente.
 Esperar `Synced`, `Healthy` y la revisión Git del commit; verificar réplicas con kubectl.
 
+Prueba ejecutada el 14 de noviembre de 2026: el commit `4080acc` declaró cuatro réplicas
+y Argo CD alcanzó `Synced/Healthy` con `4/4` disponibles. El commit `a4475e9` restauró tres
+réplicas y alcanzó de nuevo `Synced/Healthy` con `3/3`. Se esperó el sondeo automático,
+sin ejecutar `sync` ni aplicar manualmente el Deployment. Véanse los logs 44–48.
+
 ## Capturas e informe
 
 ```powershell

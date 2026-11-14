@@ -1,0 +1,187 @@
+Comando: kubectl --context=minikube get application grafana-lab -n argocd -o yaml
+Fecha: 2026-11-14T13:37:13.713779-05:00
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{},"name":"grafana-lab","namespace":"argocd"},"spec":{"destination":{"namespace":"grafana-lab","server":"https://kubernetes.default.svc"},"project":"default","source":{"directory":{"exclude":"replicaset-demo.yaml"},"path":"manifests","repoURL":"https://github.com/YVghost/k8s-grafana-deployment.git","targetRevision":"main"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true"]}}}
+  creationTimestamp: "2026-11-14T18:33:18Z"
+  generation: 16
+  name: grafana-lab
+  namespace: argocd
+  resourceVersion: "2389"
+  uid: 3532e36d-8507-43c0-a464-222f79025d87
+spec:
+  destination:
+    namespace: grafana-lab
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    directory:
+      exclude: replicaset-demo.yaml
+    path: manifests
+    repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-11-14T18:37:12Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-11-14T18:33:21Z"
+    deployedAt: "2026-11-14T18:33:21Z"
+    id: 0
+    initiatedBy:
+      automated: true
+    revision: 4d654f0b447e8a0c754d75a0e4cac928163d8724
+    source:
+      directory:
+        exclude: replicaset-demo.yaml
+      path: manifests
+      repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
+      targetRevision: main
+  - deployStartedAt: "2026-11-14T18:37:06Z"
+    deployedAt: "2026-11-14T18:37:06Z"
+    id: 1
+    initiatedBy:
+      automated: true
+    revision: 4080acc2e1e59c3d8757dce6aa4df9be9a138214
+    source:
+      directory:
+        exclude: replicaset-demo.yaml
+      path: manifests
+      repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
+      targetRevision: main
+  operationState:
+    finishedAt: "2026-11-14T18:37:06Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        prune: true
+        revision: 4080acc2e1e59c3d8757dce6aa4df9be9a138214
+        source:
+          directory:
+            exclude: replicaset-demo.yaml
+          path: manifests
+          repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
+          targetRevision: main
+        syncOptions:
+        - CreateNamespace=true
+    phase: Succeeded
+    startedAt: "2026-11-14T18:37:06Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: Namespace
+        message: namespace/grafana-lab unchanged
+        name: grafana-lab
+        namespace: grafana-lab
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/grafana-config unchanged
+        name: grafana-config
+        namespace: grafana-lab
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: PersistentVolumeClaim
+        message: persistentvolumeclaim/grafana-storage-example unchanged
+        name: grafana-storage-example
+        namespace: grafana-lab
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/grafana unchanged
+        name: grafana
+        namespace: grafana-lab
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - grafana/grafana:10.4.2
+        kind: Deployment
+        message: deployment.apps/grafana configured
+        name: grafana
+        namespace: grafana-lab
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: 4080acc2e1e59c3d8757dce6aa4df9be9a138214
+      source:
+        directory:
+          exclude: replicaset-demo.yaml
+        path: manifests
+        repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
+        targetRevision: main
+  reconciledAt: "2026-11-14T18:37:06Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: ConfigMap
+    name: grafana-config
+    namespace: grafana-lab
+    status: Synced
+    version: v1
+  - kind: Namespace
+    name: grafana-lab
+    status: Synced
+    version: v1
+  - kind: PersistentVolumeClaim
+    name: grafana-storage-example
+    namespace: grafana-lab
+    status: Synced
+    version: v1
+  - kind: Service
+    name: grafana
+    namespace: grafana-lab
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: grafana
+    namespace: grafana-lab
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Directory
+  summary:
+    images:
+    - grafana/grafana:10.4.2
+  sync:
+    comparedTo:
+      destination:
+        namespace: grafana-lab
+        server: https://kubernetes.default.svc
+      source:
+        directory:
+          exclude: replicaset-demo.yaml
+        path: manifests
+        repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
+        targetRevision: main
+    revision: 4080acc2e1e59c3d8757dce6aa4df9be9a138214
+    status: Synced
+
+Código de salida: 0
