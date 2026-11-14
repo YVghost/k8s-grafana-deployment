@@ -58,6 +58,8 @@ para('Estudiante: Mateo Nicolás Herrera Morales')
 para('Universidad de las Américas (UDLA)')
 para('Fecha: 14 de noviembre de 2026 — Quito, Ecuador')
 para('Repositorio público:'); link(REPO)
+if not E.get('GITHUB_REPO_URL'):
+    para('ESTADO DE ENTREGA: despliegue y demostraciones locales verificados. Pendientes por autenticación de GitHub: publicación del repositorio público, Application vinculada, prueba GitOps y captura Synced/Healthy. Este documento deberá regenerarse al completar esas etapas.')
 para('Entregables: manifiestos, automatización, logs, capturas e informe. Las imágenes de navegador son capturas reales; las imágenes de terminal son representaciones de salidas reales guardadas en texto.')
 D.add_page_break()
 title('1. Objetivo')
