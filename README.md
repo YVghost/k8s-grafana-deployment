@@ -1,5 +1,7 @@
 # Grafana en Kubernetes: Deployment y ReplicaSet
 
+Repositorio público del laboratorio: https://github.com/YVghost/k8s-grafana-deployment
+
 Laboratorio de Mateo Nicolás Herrera Morales — Universidad de las Américas (UDLA).
 Se despliega Grafana, se comprueban autorreparación, escalado, actualización progresiva,
 rollback y reconciliación GitOps. Las evidencias corresponden a ejecuciones reales;

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/REEMPLAZAR/k8s-grafana-deployment.git
+    repoURL: https://github.com/YVghost/k8s-grafana-deployment.git
     targetRevision: main
     path: manifests
     directory:

@@ -12,3 +12,15 @@ replicaset.apps/grafana-68dcd76d4c annotated
 
 Código de salida: 0
 
+Comando: "C:/Program Files/GitHub CLI/gh.exe" auth status
+Fecha: 2026-11-14T13:33:06.556354-05:00
+
+github.com
+  ✓ Logged in to github.com account YVghost (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo'
+
+Código de salida: 0
+
