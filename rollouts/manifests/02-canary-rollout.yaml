@@ -16,7 +16,7 @@ spec:
     metadata:
       labels:
         app: grafana-canary
-        version: v3
+        version: v2
     spec:
       containers:
         - name: grafana
@@ -24,15 +24,6 @@ spec:
           ports:
             - name: http
               containerPort: 3000
-          env:   # v3 DEFECTUOSA (fallo simulado): base de datos inexistente
-            - name: GF_DATABASE_TYPE
-              value: postgres
-            - name: GF_DATABASE_HOST
-              value: postgres-inexistente:5432
-            - name: GF_DATABASE_NAME
-              value: grafana
-            - name: GF_DATABASE_USER
-              value: grafana
           resources:
             requests:
               cpu: 100m
