@@ -1,0 +1,16 @@
+# Service que reciben los usuarios. Selecciona Pods estables y canary por igual:
+# sin malla de servicio, el porcentaje de tráfico es proporcional al número de Pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana-canary
+  namespace: rollouts-lab
+spec:
+  type: NodePort
+  selector:
+    app: grafana-canary
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      nodePort: 30310

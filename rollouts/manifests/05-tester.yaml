@@ -1,0 +1,24 @@
+# Cliente dentro del clúster para medir el reparto real de tráfico del Service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tester
+  namespace: rollouts-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tester
+  template:
+    metadata:
+      labels:
+        app: tester
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: ["sleep", "infinity"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi

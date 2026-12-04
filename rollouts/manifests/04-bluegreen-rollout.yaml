@@ -1,0 +1,43 @@
+# Rollout con estrategia Blue-Green y promoción manual.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: grafana-bluegreen
+  namespace: rollouts-lab
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: grafana-bg
+  template:
+    metadata:
+      labels:
+        app: grafana-bg
+        version: v1
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:10.4.2
+          ports:
+            - name: http
+              containerPort: 3000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+  strategy:
+    blueGreen:
+      activeService: grafana-bg-active
+      previewService: grafana-bg-preview
+      autoPromotionEnabled: false   # La versión green espera promoción manual
+      scaleDownDelaySeconds: 60     # Blue sigue viva 60 s para volver atrás rápido
