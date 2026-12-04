@@ -139,6 +139,84 @@ y Argo CD alcanzó `Synced/Healthy` con `4/4` disponibles. El commit `a4475e9` r
 réplicas y alcanzó de nuevo `Synced/Healthy` con `3/3`. Se esperó el sondeo automático,
 sin ejecutar `sync` ni aplicar manualmente el Deployment. Véanse los logs 44–48.
 
+## Argo Rollouts: despliegue progresivo Canary y Blue-Green
+
+Segunda práctica sobre el mismo clúster: Grafana se despliega con un recurso **Rollout**
+(no Deployment) y se libera una versión nueva de forma progresiva.
+
+| Versión | Imagen | Uso |
+|---|---|---|
+| v1 | `grafana/grafana:10.4.2` | versión estable inicial |
+| v2 | `grafana/grafana:11.1.0` | versión nueva |
+| v3 | `grafana/grafana:11.1.0` + BD inexistente | fallo simulado para el rollback |
+
+```mermaid
+flowchart LR
+  G[Git: rollouts/manifests] --> A[Argo CD: rollouts-lab]
+  A --> RC[Rollout grafana-canary x5]
+  A --> RB[Rollout grafana-bluegreen x2]
+  RC --> S1[RS estable] & S2[RS canary]
+  SC[Service grafana-canary :30310] --> S1 & S2
+  RB --> B[RS blue] & GR[RS green]
+  SA[Service active :30320] --> B
+  SP[Service preview :30321] --> GR
+  T[tester curl] --> SC & SA & SP
+```
+
+Archivos:
+
+- `rollouts/manifests/02-canary-rollout.yaml`: 5 réplicas; pasos `setWeight` 20/40/60/80;
+  `pause: {}` (manual) en 20 % y 80 %; `pause: {duration: 3m}` (validación temporizada) en 40 % y 60 %.
+  Sin malla de servicio, cada Pod equivale al 20 % del tráfico del Service.
+- `rollouts/manifests/04-bluegreen-rollout.yaml`: Services `active`/`preview`,
+  `autoPromotionEnabled: false` y `scaleDownDelaySeconds: 60`.
+- `rollouts/manifests/05-tester.yaml`: Pod con curl para medir el reparto real del tráfico (`/api/health` devuelve la versión).
+- `argocd/application-rollouts.yaml`: Application que sincroniza `rollouts/manifests` (prune + selfHeal).
+- `scripts/rollouts.py`: ejecuta y registra todo el laboratorio; `scripts/rollouts_report.py` genera el informe.
+
+### Instalación
+
+```powershell
+kubectl create namespace argo-rollouts
+# --server-side: el CRD de Rollout supera el límite de 256 KiB de la anotación last-applied
+kubectl apply --server-side -n argo-rollouts -f https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml
+kubectl apply -f argocd/application-rollouts.yaml
+```
+
+### Operación manual
+
+Los cambios de versión se publican en Git (Argo CD los sincroniza). Promoción y abort modifican
+el `status` del Rollout, que Argo CD no reconcilia. Con el plugin oficial `kubectl-argo-rollouts`:
+
+```powershell
+kubectl argo rollouts get rollout grafana-canary -n rollouts-lab --watch
+kubectl argo rollouts promote grafana-canary -n rollouts-lab     # avanzar una pausa manual
+kubectl argo rollouts abort grafana-canary -n rollouts-lab       # todo el tráfico a la versión estable
+kubectl argo rollouts promote grafana-bluegreen -n rollouts-lab  # preview -> active
+```
+
+Sin el plugin, los mismos cambios con kubectl:
+
+```powershell
+kubectl patch rollout grafana-canary -n rollouts-lab --subresource=status --type=merge -p '{"status":{"pauseConditions":null}}'  # promote
+kubectl patch rollout grafana-canary -n rollouts-lab --subresource=status --type=merge -p '{"status":{"abort":true}}'           # abort
+```
+
+**Rollback**: con Argo CD y `selfHeal`, el rollback se declara en Git (`git revert <commit>` + push).
+Si la plantilla vuelve a coincidir con el ReplicaSet estable, Argo Rollouts la restaura sin repetir los pasos.
+Sin GitOps, el equivalente es `kubectl argo rollouts undo grafana-canary -n rollouts-lab`.
+
+### Ejecución reproducible
+
+```powershell
+.venv/Scripts/python.exe scripts/rollouts.py           # install app canary rollback bluegreen final
+.venv/Scripts/python.exe scripts/rollouts_report.py    # informe/Informe_Argo_Rollouts.docx
+```
+
+El script crea commits y hace `git push` a `main` para cada cambio de versión (v2, v3 defectuosa,
+revert y v2 blue-green), por lo que el historial de Git documenta el despliegue. Ejecutado el
+4 de diciembre de 2026; logs en `evidencias/rollouts/logs/` (locales, no publicados).
+
 ## Capturas e informe
 
 ```powershell

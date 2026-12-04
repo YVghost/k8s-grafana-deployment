@@ -250,7 +250,8 @@ def argocd_password():
 
 
 def browser(callback):
-    os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', str(ROOT / '.browsers'))
+    if (ROOT / '.browsers').exists():
+        os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', str(ROOT / '.browsers'))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -263,13 +264,15 @@ def argocd_shot(name):
     password = argocd_password()
 
     def take(page):
+        page.set_viewport_size({'width': 1920, 'height': 1700})
         page.goto('https://localhost:8089/login', wait_until='networkidle')
         page.locator('input[name="username"]').fill('admin')
         page.locator('input[name="password"]').fill(password)
         page.get_by_role('button', name='SIGN IN', exact=False).click()
         page.wait_for_url(lambda url: '/login' not in url, timeout=30000)
         page.goto('https://localhost:8089/applications/argocd/rollouts-lab?view=tree&resource=', wait_until='networkidle')
-        page.wait_for_timeout(6000)
+        page.wait_for_timeout(4000)
+        page.wait_for_timeout(2500)
         page.screenshot(path=str(SHOTS / name), full_page=True)
     with PortForward('svc/argocd-server', '8089:443', 'argocd'):
         browser(take)
@@ -392,11 +395,16 @@ def bluegreen():
     gitops_change('52-gitops-bluegreen-v2', 'Rollout blue-green: publicar v2 (Grafana 11.1.0) en preview',
                   [(BLUEGREEN, 'image: grafana/grafana:10.4.2', 'image: grafana/grafana:11.1.0'),
                    (BLUEGREEN, 'version: v1', 'version: v2')])
+    bluegreen_validate()
 
+
+def bluegreen_validate():
     def preview_paused():
+        # En Blue-Green status.readyReplicas solo cuenta el ReplicaSet activo; se valida el RS green.
         s = get('rollout', 'grafana-bluegreen')['status']
+        green = get('rs', f"grafana-bluegreen-{s.get('currentPodHash')}")['status']
         return s.get('phase') == 'Paused' and s.get('blueGreen', {}).get('previewSelector') == s.get('currentPodHash') \
-            and s.get('readyReplicas', 0) >= 4
+            and green.get('readyReplicas') == 2
     wait_for('green lista en preview', preview_paused)
     status('53-bg-preview-estado', 'grafana-bluegreen', 'grafana-bg')
     services_view('54-bg-servicios-active-preview')
@@ -422,9 +430,11 @@ def final():
     argocd_shot('argocd-07-estado-final.png')
 
 
-PHASES = {'install': install, 'app': app, 'canary': canary, 'rollback': rollback, 'bluegreen': bluegreen, 'final': final}
+PHASES = {'install': install, 'app': app, 'canary': canary, 'rollback': rollback, 'bluegreen': bluegreen,
+          'bgvalidate': bluegreen_validate, 'final': final}
 
 if __name__ == '__main__':
-    for phase in sys.argv[1:] or PHASES:
+    # bgvalidate solo reanuda Blue-Green tras publicar v2; no forma parte de la secuencia por defecto.
+    for phase in sys.argv[1:] or ['install', 'app', 'canary', 'rollback', 'bluegreen', 'final']:
         print(f'===== Fase {phase} =====', flush=True)
         PHASES[phase]()
